@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A gift for you</title>
+<meta name="claude:search" content="A digital present shaped like a ribboned gift box. Tap the gift to open it, then tap or swipe through the photos inside. Night blue background, red box, gold ribbon.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:radial-gradient(ellipse at 50% 35%,#2b3a5c,#0e1424 75%);color:#f6ead2;font-family:Caveat,cursive;overflow:hidden;display:grid;place-items:center;text-align:center;-webkit-tap-highlight-color:transparent}
+#gift{background:none;border:0;cursor:pointer;width:280px;height:300px;position:relative;filter:drop-shadow(0 30px 25px #0009)}
+#gift:focus-visible{outline:2px dashed #e9c46a;border-radius:12px}
+.box,.lid{position:absolute;background:
+ linear-gradient(90deg,transparent 41%,#0005 42%,#a8761f 43%,#ffe7a3 48%,#c9942f 53%,#f4d37c 57%,#0005 58%,transparent 60%),
+ radial-gradient(#ffffff14 1px,transparent 1.5px) 0 0/9px 9px,
+ linear-gradient(90deg,#6e0d18,#c0283a 30%,#b01e30 65%,#5c0a14)}
+.box{left:30px;width:220px;height:170px;bottom:10px;border-radius:3px 3px 8px 8px;box-shadow:inset 0 22px 18px -10px #0009}
+.lid{left:18px;width:244px;height:54px;bottom:172px;border-radius:6px;box-shadow:inset 0 3px 2px #fff4,inset 0 -5px 8px #0006,0 5px 6px #0005;transition:transform .9s cubic-bezier(.3,-.4,.4,1),opacity .9s}
+.bow{position:absolute;left:50px;bottom:208px;width:180px;transition:transform .9s cubic-bezier(.3,-.4,.4,1),opacity .9s}
+#gift:not(.open):hover{animation:shake .6s}
+@keyframes shake{25%{rotate:-3deg}60%{rotate:3deg}}
+.open .lid,.open .bow{transform:translate(70px,-260px) rotate(35deg);opacity:0}
+.hint{font-size:1.8rem;margin-top:24px}
+#photos{display:none;width:min(84vw,330px)}
+h1{font-size:2.4rem;margin-bottom:16px}
+#stack{position:relative;aspect-ratio:4/5.2;touch-action:none;animation:rise .8s cubic-bezier(.2,1.3,.4,1)}
+@keyframes rise{from{transform:translateY(160px) scale(.2);opacity:0}}
+.card{position:absolute;inset:0;background:#fbf8f0;padding:14px 14px 0;display:flex;flex-direction:column;box-shadow:0 14px 30px #0008;transition:transform .35s;cursor:grab;user-select:none}
+.card img{width:100%;flex:1;min-height:0;object-fit:cover;pointer-events:none}
+.card p{color:#2a2230;font-size:1.7rem;padding:10px 0 14px}
+.card{border-radius:6px;cursor:pointer}
+.card::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:28px;translate:-50% 0;rotate:-3deg;background:#e9c46abb;box-shadow:0 1px 3px #0003;z-index:1}
+#count{display:flex;gap:9px;justify-content:center;margin-top:30px}
+#count i{width:9px;height:9px;border-radius:9px;background:#f6ead255;transition:.3s}
+#count i.on{width:26px;background:#e9c46a}
+.hint{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+h1{font-family:"Great Vibes",Caveat,cursive;font-weight:400;font-size:3rem;line-height:1.35;padding:0 14px;background:linear-gradient(100deg,#c9942f 20%,#fff6d5 40%,#f4d37c 55%,#c9942f 80%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px #e9c46a80);animation:shine 3.5s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.fx{position:fixed;pointer-events:none;z-index:20;animation:fly 1.4s cubic-bezier(.15,.7,.4,1) forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(#fff8 1px,transparent 1.6px) 0 0/97px 113px,radial-gradient(#ffe7a366 1.5px,transparent 2px) 40px 60px/151px 137px;animation:pulse 4s infinite}
+@media (prefers-reduced-motion:reduce){*,body::after{animation:none!important}.fx{display:none}}
+</style>
+</head>
+<body>
+<main id="start">
+  <h1>For you</h1>
+  <button id="gift" aria-label="Open the gift">
+    <div class="box"></div><div class="lid"></div>
+    <svg class="bow" viewBox="0 0 180 90">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9a8"/><stop offset=".5" stop-color="#c9942f"/><stop offset="1" stop-color="#f4d37c"/></linearGradient></defs>
+      <g fill="url(#g)" stroke="#8a5f14">
+        <path d="M88 62C60 20 8 2 6 34s45 40 82 28ZM92 62c28-42 80-60 82-28s-45 40-82 28Z"/>
+        <path d="M84 66 48 88l20-3 6 5 18-22ZM96 66l36 22-20-3-6 5-18-22Z"/>
+        <rect x="76" y="50" width="28" height="24" rx="9"/>
+      </g>
+      <path d="M78 57C55 45 25 25 22 36s35 25 56 21ZM102 57c23-12 53-32 56-21s-35 25-56 21Z" fill="#7a5110" opacity=".6"/>
+    </svg>
+  </button>
+  <p class="hint">Tap the gift</p>
+</main>
+<main id="photos">
+  <h1>For you</h1>
+  <div id="stack"></div>
+  <div id="count"></div>
+  <p class="hint">Tap the photo</p>
+</main>
+<script>
+// PUT YOUR PHOTOS HERE: set src to a file name (e.g. "photo1.jpg") or a data URI
+const FOTO = [
+  {src:"", teks:"Our first moment"},
+  {src:"", teks:"My favorite smile"},
+  {src:"", teks:"Such a fun day"},
+  {src:"", teks:"Here's to many more"}
+];
+const warna=["#e8a0a8","#9fc1b4","#e9c46a","#a9a6d6"];
+const dummy=i=>"data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="460"><rect width="400" height="460" fill="${warna[i%4]}"/><text x="200" y="240" font-size="40" text-anchor="middle" fill="#2a2230">Photo ${i+1}</text></svg>`);
+const $=id=>document.getElementById(id), stack=$("stack");
+const cards=FOTO.map((f,i)=>{
+  const c=document.createElement("div");c.className="card";
+  const img=new Image();img.src=f.src||dummy(i);img.alt=f.teks;
+  const p=document.createElement("p");p.textContent=f.teks;
+  c.append(img,p);stack.append(c);return c;
+});
+let at=0,busy=false;
+const n=cards.length, tilt=[0,4,-5,3];
+function layout(){
+  cards.forEach((c,i)=>{
+    const d=(i-at+n)%n;
+    c.style.zIndex=n-d;
+    c.style.transform=`rotate(${tilt[Math.min(d,3)]}deg)`;
+  });
+  $("count").innerHTML=cards.map((_,i)=>`<i class="${i===at?"on":""}"></i>`).join("");
+}
+function go(dir){
+  if(busy)return;busy=true;
+  const c=cards[at];
+  c.style.transform=`translateX(${dir*120}%) rotate(${dir*18}deg)`;
+  setTimeout(()=>{at=(at+1)%n;layout();busy=false},300);
+}
+function back(){if(!busy){at=(at-1+n)%n;layout()}}
+function burst(x,y,total){
+  for(let i=0;i<total;i++){
+    const s=document.createElement("span");s.className="fx";s.textContent=["♥","✦","●"][i%3];
+    s.style.cssText=`left:${x}px;top:${y}px;color:${warna[i%4]};font-size:${12+Math.random()*18}px;--x:${(Math.random()-.5)*360}px;--y:${(Math.random()-.6)*440}px;--r:${Math.random()*360}deg`;
+    document.body.append(s);setTimeout(()=>s.remove(),1500);
+  }
+}
+stack.tabIndex=0;stack.setAttribute("aria-label","Tap for the next photo");
+let x0=null,dx=0;
+stack.onpointerdown=e=>{if(busy)return;x0=e.clientX;dx=0;stack.setPointerCapture(e.pointerId);cards[at].style.transition="none"};
+stack.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;cards[at].style.transform=`translateX(${dx}px) rotate(${dx/15}deg)`};
+stack.onpointerup=stack.onpointercancel=()=>{
+  if(x0===null)return;x0=null;cards[at].style.transition="";
+  if(Math.abs(dx)<8){const r=stack.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,8);go(at%2?-1:1)}
+  else Math.abs(dx)>70?go(Math.sign(dx)):layout();
+};
+onkeydown=e=>{if($("photos").style.display!=="block")return;if(e.key==="ArrowRight"||e.key==="Enter")go(1);if(e.key==="ArrowLeft")back()};
+$("gift").onclick=()=>{
+  $("gift").classList.add("open");
+  burst(innerWidth/2,innerHeight/2,45);
+  setTimeout(()=>{$("start").style.display="none";$("photos").style.display="block"},900);
+};
+layout();
+</script>
+</body>
+</html>
