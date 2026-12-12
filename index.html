@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>A gift for you</title>
-<meta name="claude:search" content="A digital present shaped like a ribboned gift box seen from above. Tap to slide the lid aside, zoom into the box, then tap the photo and the letter inside. Night blue background, red box, gold ribbon.">
+<meta name="claude:search" content="A digital present shaped like a ribboned gift box seen from above. Tap to slide the lid aside, zoom into the box, then tap to zoom through pages of photos and notes. Night blue background, red box, gold ribbon.">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
@@ -26,7 +26,6 @@ body{background:radial-gradient(ellipse at 50% 35%,#2b3a5c,#0e1424 75%);color:#f
 .hint{font-size:1.8rem;margin-top:24px}
 #photos{display:none;width:min(84vw,330px)}
 h1{font-size:2.4rem;margin-bottom:16px}
-#stack{position:relative;aspect-ratio:4/5.2;touch-action:none;animation:rise .8s cubic-bezier(.2,1.3,.4,1)}
 @keyframes rise{from{transform:translateY(160px) scale(.2);opacity:0}}
 .card{position:absolute;inset:0;background:#fbf8f0;padding:14px 14px 0;display:flex;flex-direction:column;box-shadow:0 14px 30px #0008;transition:transform .35s;cursor:grab;user-select:none}
 .card img{width:100%;flex:1;min-height:0;object-fit:cover;pointer-events:none}
@@ -51,25 +50,24 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradi
 #gift:not(.open):hover{animation:none}
 #gift.open{transform:translateX(108%) rotate(7deg);opacity:0;visibility:hidden}
 #gift svg{width:62%;filter:drop-shadow(0 8px 6px #0007)}
-#stack{animation:none}
 .card{padding:7px 7px 0}.card p{font-size:1.15rem;padding:6px 0 8px}.card::before{width:60px;height:20px}
-#note{aspect-ratio:4/5.2;background:#fffdf6;border:0;border-radius:6px;padding:10px;color:#2a2230;font:600 clamp(1rem,4.2vw,1.35rem)/1.15 Caveat,cursive;display:flex;flex-direction:column;justify-content:center;gap:10px;box-shadow:0 10px 20px #0005;rotate:2deg;cursor:zoom-in;transition:scale .5s,translate .5s,rotate .5s;position:relative}
-#note b{font-size:1.25em}
-#note.zoom{scale:1.8;translate:-53% 0;rotate:0deg;z-index:8;cursor:zoom-out}
 #count{visibility:hidden}.on-open #count{visibility:visible}
 #count{margin-top:12px}
-#stack{transition:scale .5s,translate .5s;cursor:zoom-in}
-#stack.zoom{scale:1.8;translate:53% 0;z-index:8}
-#stack.zoom .card{cursor:pointer}
+#inside{display:block;padding:6%;overflow:hidden;cursor:zoom-in}
+#page{height:100%;display:flex;align-items:center;gap:7%}
+#page.flip{flex-direction:row-reverse}
+#page .card{position:relative;inset:auto;flex:1;min-width:0;aspect-ratio:4/5.2;margin:0;padding:7px;rotate:-3deg;cursor:inherit}
+#page.flip .card{rotate:3deg}
+#note{flex:1;min-width:0;color:#2a2230;font-size:clamp(1.15rem,5.2vw,1.9rem);line-height:1.15}
+#page{position:relative;transform-origin:0 0}
 </style>
 </head>
 <body>
 <main id="start">
-  <h1>For @Gaanggers</h1>
+  <h1>For you</h1>
   <div id="stage">
-    <div id="inside">
-      <div id="stack"></div>
-      <button id="note" aria-label="Zoom the letter"><b>Dear you,</b><span>Thank you for every little moment. You make ordinary days feel special.</span><span>Happy to have you.</span></button>
+    <div id="inside" tabindex="0" role="button" aria-label="Next page">
+      <div id="page"><figure class="card"><img id="img" alt=""></figure><p id="note"></p></div>
     </div>
     <button id="gift" aria-label="Open the gift">
       <svg viewBox="0 0 180 120"><g fill="#e9b949" stroke="#8a5f14" stroke-width="2"><path d="M88 60C60 8 4 14 12 50s50 26 76 10ZM92 60c28-52 84-46 76-10s-50 26-76 10Z"/><path d="M86 66 52 112l18-4 8 10 16-50ZM94 66l34 46-18-4-8 10-16-50Z"/><circle cx="90" cy="62" r="14"/></g><g fill="#7a5110" opacity=".55"><ellipse cx="45" cy="47" rx="22" ry="10" transform="rotate(20 45 47)"/><ellipse cx="135" cy="47" rx="22" ry="10" transform="rotate(-20 135 47)"/></g></svg>
@@ -79,64 +77,60 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradi
   <div id="count"></div>
 </main>
 <script>
-// PUT YOUR PHOTOS HERE: set src to a file name (e.g. "photo1.jpg") or a data URI
-const FOTO = [
-  {src:"", teks:"Our first moment"},
-  {src:"", teks:"My favorite smile"},
-  {src:"", teks:"Such a fun day"},
-  {src:"", teks:"Here's to many more"}
+// PUT YOUR PHOTOS AND TEXT HERE (one line = one page)
+const PAGES=[
+  {src:"", text:"Dear you, this is where our story starts."},
+  {src:"", text:"Your smile is still my favorite thing."},
+  {src:"", text:"Even ordinary days feel fun with you."},
+  {src:"", text:"Here's to many more memories."}
 ];
 const warna=["#e8a0a8","#9fc1b4","#e9c46a","#a9a6d6"];
-const dummy=i=>"data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="460"><rect width="400" height="460" fill="${warna[i%4]}"/><text x="200" y="240" font-size="40" text-anchor="middle" fill="#2a2230">Photo ${i+1}</text></svg>`);
-const $=id=>document.getElementById(id), stack=$("stack");
-const cards=FOTO.map((f,i)=>{
-  const c=document.createElement("div");c.className="card";
-  const img=new Image();img.src=f.src||dummy(i);img.alt=f.teks;
-  const p=document.createElement("p");p.textContent=f.teks;
-  c.append(img,p);stack.append(c);return c;
-});
-let at=0,busy=false;
-const n=cards.length, tilt=[0,4,-5,3];
-function layout(){
-  cards.forEach((c,i)=>{
-    const d=(i-at+n)%n;
-    c.style.zIndex=n-d;
-    c.style.transform=`rotate(${tilt[Math.min(d,3)]}deg)`;
-  });
-  $("count").innerHTML=cards.map((_,i)=>`<i class="${i===at?"on":""}"></i>`).join("");
+const dummy=i=>"data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500"><rect width="400" height="500" fill="${warna[i%4]}"/><text x="200" y="260" font-size="40" text-anchor="middle" fill="#2a2230">Photo ${i+1}</text></svg>`);
+const $=id=>document.getElementById(id);
+let at=0,busy=true,opened=false,step=0;
+function show(){
+  const p=PAGES[at];
+  $("img").src=p.src||dummy(at);$("img").alt="Photo "+(at+1);
+  $("note").textContent=p.text;
+  $("page").classList.toggle("flip",at%2===1);
+  $("count").innerHTML=PAGES.map((_,i)=>`<i class="${i===at?"on":""}"></i>`).join("");
 }
-function go(dir){
-  if(busy)return;busy=true;
-  const c=cards[at];
-  c.style.transform=`translateX(${dir*120}%) rotate(${dir*18}deg)`;
-  setTimeout(()=>{at=(at+1)%n;layout();busy=false},300);
-}
-function back(){if(!busy){at=(at-1+n)%n;layout()}}
 function burst(x,y,total){
   for(let i=0;i<total;i++){
-    const s=document.createElement("span");s.className="fx";s.textContent=["♥","✦","●"][i%3];
+    const s=document.createElement("span");s.className="fx";s.textContent=["\u2665","\u2726","\u25cf"][i%3];
     s.style.cssText=`left:${x}px;top:${y}px;color:${warna[i%4]};font-size:${12+Math.random()*18}px;--x:${(Math.random()-.5)*360}px;--y:${(Math.random()-.6)*440}px;--r:${Math.random()*360}deg`;
     document.body.append(s);setTimeout(()=>s.remove(),1500);
   }
 }
-stack.tabIndex=0;stack.setAttribute("aria-label","Tap for the next photo");
-let x0=null,dx=0;
-stack.onpointerdown=e=>{if(busy)return;x0=e.clientX;dx=0;stack.setPointerCapture(e.pointerId);cards[at].style.transition="none"};
-stack.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;cards[at].style.transform=`translateX(${dx}px) rotate(${dx/15}deg)`};
-stack.onpointerup=stack.onpointercancel=()=>{
-  if(x0===null)return;x0=null;cards[at].style.transition="";
-  if(Math.abs(dx)<8&&!stack.classList.contains("zoom")){stack.classList.add("zoom");$("note").classList.remove("zoom");layout()}
-  else if(Math.abs(dx)<8){const r=stack.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,8);go(at%2?-1:1)}
-  else Math.abs(dx)>70?go(Math.sign(dx)):layout();
-};
-onkeydown=e=>{if(!document.body.classList.contains("on-open")||e.target.id==="note")return;if(e.key==="ArrowRight"||e.key==="Enter")go(1);if(e.key==="ArrowLeft")back()};
+// camera: the transform that brings one item to the middle of the box
+const FULL="translate(0px,0px) scale(1)";
+function focus(el){
+  const P=$("page"),k=Math.min(P.clientWidth/el.offsetWidth,P.clientHeight/el.offsetHeight);
+  return `translate(${P.clientWidth/2-k*(el.offsetLeft+el.offsetWidth/2)}px,${P.clientHeight/2-k*(el.offsetTop+el.offsetHeight/2)}px) scale(${k})`;
+}
+let view=FULL;
+async function move(to,fade=1,from=1){
+  const P=$("page");
+  await P.animate([{transform:view,opacity:from},{transform:to,opacity:fade}],{duration:700,easing:"cubic-bezier(.6,0,.2,1)"}).finished;
+  view=to;P.style.transform=to;P.style.opacity=fade;
+}
+function turn(){at=(at+1)%PAGES.length;show()}
+// tap order: overview, photo, text, next page
+async function next(){
+  if(busy)return;busy=true;
+  step=(step+1)%3;
+  if(step===1)await move(focus($("page").querySelector(".card")));
+  else if(step===2)await move(focus($("note")));
+  else{await move(FULL);await move("translate(-110%,0px) scale(1)",0);turn();view="translate(110%,0px) scale(1)";await move(FULL,1,0)}
+  busy=false;
+}
+$("inside").onclick=next;
+$("inside").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();next()}};
 $("gift").onclick=()=>{
   $("gift").classList.add("open");$("stage").classList.add("open");
-  setTimeout(()=>{document.body.classList.add("on-open");$("hint").textContent="Tap to zoom, tap the photo again for the next one";burst(innerWidth/2,innerHeight/2,30)},1700);
+  setTimeout(()=>{busy=false;opened=true;document.body.classList.add("on-open");$("hint").textContent="Tap inside the box to zoom";burst(innerWidth/2,innerHeight/2,30)},1900);
 };
-$("note").onclick=()=>{stack.classList.remove("zoom");$("note").classList.toggle("zoom")};
-document.addEventListener("click",e=>{if(!e.target.closest("#stack,#note")){stack.classList.remove("zoom");$("note").classList.remove("zoom")}});
-layout();
+show();
 </script>
 </body>
 </html>
