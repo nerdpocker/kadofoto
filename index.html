@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>A gift for you</title>
-<meta name="claude:search" content="A digital present shaped like a ribboned gift box. Tap the gift to open it, then tap or swipe through the photos inside. Night blue background, red box, gold ribbon.">
+<meta name="claude:search" content="A digital present shaped like a ribboned gift box seen from above. Tap to slide the lid aside, zoom into the box, then tap the photo and the letter inside. Night blue background, red box, gold ribbon.">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
@@ -44,30 +44,39 @@ h1{font-family:"Great Vibes",Caveat,cursive;font-weight:400;font-size:3rem;line-
 @keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
 body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(#fff8 1px,transparent 1.6px) 0 0/97px 113px,radial-gradient(#ffe7a366 1.5px,transparent 2px) 40px 60px/151px 137px;animation:pulse 4s infinite}
 @media (prefers-reduced-motion:reduce){*,body::after{animation:none!important}.fx{display:none}}
+#stage{position:relative;width:min(92vw,62vh,520px);aspect-ratio:1;scale:.68;transition:scale 1.1s cubic-bezier(.6,0,.2,1) .8s;margin:-20px 0}
+#stage.open{scale:1;margin:14px 0}
+#inside{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7%;padding:7%;background:#f3e3c3;border:12px solid #8c1524;border-radius:10px;box-shadow:inset 0 12px 30px #0007,0 25px 40px #0009}
+#gift{position:absolute;inset:-6px;width:auto;height:auto;border-radius:12px;z-index:9;display:grid;place-items:center;filter:none;box-shadow:0 14px 24px #0008,inset 0 0 0 3px #ffffff26;transition:transform 1s cubic-bezier(.7,0,.3,1),opacity .5s .55s,visibility 0s 1.1s;background:linear-gradient(90deg,transparent 43%,#a8761f 44%,#ffe7a3 49%,#c9942f 54%,#f4d37c 56%,transparent 57%),linear-gradient(transparent 43%,#a8761f 44%,#ffe7a3 49%,#c9942f 54%,#f4d37c 56%,transparent 57%),radial-gradient(#ffffff1c 1px,transparent 1.5px) 0 0/10px 10px,linear-gradient(135deg,#c92c3f,#a3172a 55%,#6e0d18)}
+#gift:not(.open):hover{animation:none}
+#gift.open{transform:translateX(108%) rotate(7deg);opacity:0;visibility:hidden}
+#gift svg{width:62%;filter:drop-shadow(0 8px 6px #0007)}
+#stack{animation:none}
+.card{padding:7px 7px 0}.card p{font-size:1.15rem;padding:6px 0 8px}.card::before{width:60px;height:20px}
+#note{aspect-ratio:4/5.2;background:#fffdf6;border:0;border-radius:6px;padding:10px;color:#2a2230;font:600 clamp(1rem,4.2vw,1.35rem)/1.15 Caveat,cursive;display:flex;flex-direction:column;justify-content:center;gap:10px;box-shadow:0 10px 20px #0005;rotate:2deg;cursor:zoom-in;transition:scale .5s,translate .5s,rotate .5s;position:relative}
+#note b{font-size:1.25em}
+#note.zoom{scale:1.8;translate:-53% 0;rotate:0deg;z-index:8;cursor:zoom-out}
+#count{visibility:hidden}.on-open #count{visibility:visible}
+#count{margin-top:12px}
+#stack{transition:scale .5s,translate .5s;cursor:zoom-in}
+#stack.zoom{scale:1.8;translate:53% 0;z-index:8}
+#stack.zoom .card{cursor:pointer}
 </style>
 </head>
 <body>
 <main id="start">
-  <h1>For you @Gaanggers</h1>
-  <button id="gift" aria-label="Open the gift">
-    <div class="box"></div><div class="lid"></div>
-    <svg class="bow" viewBox="0 0 180 90">
-      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9a8"/><stop offset=".5" stop-color="#c9942f"/><stop offset="1" stop-color="#f4d37c"/></linearGradient></defs>
-      <g fill="url(#g)" stroke="#8a5f14">
-        <path d="M88 62C60 20 8 2 6 34s45 40 82 28ZM92 62c28-42 80-60 82-28s-45 40-82 28Z"/>
-        <path d="M84 66 48 88l20-3 6 5 18-22ZM96 66l36 22-20-3-6 5-18-22Z"/>
-        <rect x="76" y="50" width="28" height="24" rx="9"/>
-      </g>
-      <path d="M78 57C55 45 25 25 22 36s35 25 56 21ZM102 57c23-12 53-32 56-21s-35 25-56 21Z" fill="#7a5110" opacity=".6"/>
-    </svg>
-  </button>
-  <p class="hint">Tap the gift</p>
-</main>
-<main id="photos">
-  <h1>For you</h1>
-  <div id="stack"></div>
+  <h1>For @Gaanggers</h1>
+  <div id="stage">
+    <div id="inside">
+      <div id="stack"></div>
+      <button id="note" aria-label="Zoom the letter"><b>Dear you,</b><span>Thank you for every little moment. You make ordinary days feel special.</span><span>Happy to have you.</span></button>
+    </div>
+    <button id="gift" aria-label="Open the gift">
+      <svg viewBox="0 0 180 120"><g fill="#e9b949" stroke="#8a5f14" stroke-width="2"><path d="M88 60C60 8 4 14 12 50s50 26 76 10ZM92 60c28-52 84-46 76-10s-50 26-76 10Z"/><path d="M86 66 52 112l18-4 8 10 16-50ZM94 66l34 46-18-4-8 10-16-50Z"/><circle cx="90" cy="62" r="14"/></g><g fill="#7a5110" opacity=".55"><ellipse cx="45" cy="47" rx="22" ry="10" transform="rotate(20 45 47)"/><ellipse cx="135" cy="47" rx="22" ry="10" transform="rotate(-20 135 47)"/></g></svg>
+    </button>
+  </div>
+  <p class="hint" id="hint">Tap the gift</p>
   <div id="count"></div>
-  <p class="hint">Tap the photo</p>
 </main>
 <script>
 // PUT YOUR PHOTOS HERE: set src to a file name (e.g. "photo1.jpg") or a data URI
@@ -116,15 +125,17 @@ stack.onpointerdown=e=>{if(busy)return;x0=e.clientX;dx=0;stack.setPointerCapture
 stack.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;cards[at].style.transform=`translateX(${dx}px) rotate(${dx/15}deg)`};
 stack.onpointerup=stack.onpointercancel=()=>{
   if(x0===null)return;x0=null;cards[at].style.transition="";
-  if(Math.abs(dx)<8){const r=stack.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,8);go(at%2?-1:1)}
+  if(Math.abs(dx)<8&&!stack.classList.contains("zoom")){stack.classList.add("zoom");$("note").classList.remove("zoom");layout()}
+  else if(Math.abs(dx)<8){const r=stack.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,8);go(at%2?-1:1)}
   else Math.abs(dx)>70?go(Math.sign(dx)):layout();
 };
-onkeydown=e=>{if($("photos").style.display!=="block")return;if(e.key==="ArrowRight"||e.key==="Enter")go(1);if(e.key==="ArrowLeft")back()};
+onkeydown=e=>{if(!document.body.classList.contains("on-open")||e.target.id==="note")return;if(e.key==="ArrowRight"||e.key==="Enter")go(1);if(e.key==="ArrowLeft")back()};
 $("gift").onclick=()=>{
-  $("gift").classList.add("open");
-  burst(innerWidth/2,innerHeight/2,45);
-  setTimeout(()=>{$("start").style.display="none";$("photos").style.display="block"},900);
+  $("gift").classList.add("open");$("stage").classList.add("open");
+  setTimeout(()=>{document.body.classList.add("on-open");$("hint").textContent="Tap to zoom, tap the photo again for the next one";burst(innerWidth/2,innerHeight/2,30)},1700);
 };
+$("note").onclick=()=>{stack.classList.remove("zoom");$("note").classList.toggle("zoom")};
+document.addEventListener("click",e=>{if(!e.target.closest("#stack,#note")){stack.classList.remove("zoom");$("note").classList.remove("zoom")}});
 layout();
 </script>
 </body>
