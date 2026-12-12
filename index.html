@@ -115,20 +115,31 @@ async function move(to,fade=1,from=1){
   view=to;P.style.transform=to;P.style.opacity=fade;
 }
 function turn(){at=(at+1)%PAGES.length;show()}
-// tap order: overview, photo, text, next page
-async function next(){
+// keep zooming into the old page while the next one grows out of its centre
+async function dive(){
+  const P=$("page"),W=P.clientWidth,H=P.clientHeight,old=P.cloneNode(true);
+  old.style.cssText=`position:absolute;left:${P.offsetLeft}px;top:${P.offsetTop}px;width:${W}px;height:${H}px;transform:${view};pointer-events:none`;
+  P.after(old);turn();
+  const around=k=>`translate(${W/2*(1-k)}px,${H/2*(1-k)}px) scale(${k})`;
+  const t={duration:1100,easing:"cubic-bezier(.6,0,.3,1)",fill:"both"};
+  const a=old.animate([{transform:view,opacity:1},{opacity:0,offset:.7},{transform:`${around(5)} ${view}`,opacity:0}],t);
+  view=around(.08);
+  await Promise.all([a.finished,move(FULL,1,0)]);
+  old.remove();
+}
+// tap the photo: zoom into it to the next page. tap the text: zoom in or back out
+async function next(e){
   if(busy)return;busy=true;
-  step=(step+1)%3;
-  if(step===1)await move(focus($("page").querySelector(".card")));
-  else if(step===2)await move(focus($("note")));
-  else{await move(FULL);await move("translate(-110%,0px) scale(1)",0);turn();view="translate(110%,0px) scale(1)";await move(FULL,1,0)}
+  if(step){step=0;await move(FULL)}
+  else if(e&&e.target.closest("#note")){step=1;await move(focus($("note")))}
+  else if(!e||e.target.closest(".card")){await move(focus($("page").querySelector(".card")));await dive()}
   busy=false;
 }
 $("inside").onclick=next;
 $("inside").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();next()}};
 $("gift").onclick=()=>{
   $("gift").classList.add("open");$("stage").classList.add("open");
-  setTimeout(()=>{busy=false;opened=true;document.body.classList.add("on-open");$("hint").textContent="Tap inside the box to zoom";burst(innerWidth/2,innerHeight/2,30)},1900);
+  setTimeout(()=>{busy=false;opened=true;document.body.classList.add("on-open");$("hint").textContent="Tap the photo to zoom into the next page";burst(innerWidth/2,innerHeight/2,30)},1900);
 };
 show();
 </script>
